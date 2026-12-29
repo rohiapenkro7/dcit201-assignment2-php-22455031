@@ -12,7 +12,7 @@ function showAdd(StudentRecord $record, string $code, float $score): void
     echo "$code ($score): $result\n";
 }
 
-$student = new StudentRecord('10912345', '  Ama Mensah  ');
+$student = new StudentRecord('22678910', '  Afia Oppong  ');
 
 echo "Student: {$student->getName()} ({$student->studentId})\n";
 

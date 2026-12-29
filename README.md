@@ -3,7 +3,7 @@ ID: 22455031
 Repository Link: https://github.com/rohiapenkro7/dcit201-assignment2-php-22455031
 
 
-Q1-ENCAPSULATION
+- Q1-ENCAPSULATION
 
 # how it runs
 it runs with php q1-encapsulation\index.php
@@ -19,6 +19,87 @@ Other codes needs to read the ID, and it must not change after the record is cre
 
 # Why $scores is private
 Scores must be able to change, because new courses are added over time. It is private so that only the class can have access to modify
+
++ output
+Student: Afia Oppong (22678910)
+
+-- Valid scores --
+DCIT 201 (84): added
+DCIT 203 (77): added
+MATH 223 (67): added
+
+-- Invalid scores --
+DCIT 205 (105): rejected
+DCIT 201 (90): rejected
+dcit201 (70): rejected
+
+-- Summary --
+Courses: 3
+Average: 76
+Score for DCIT 201: 84
+
+-- Grades --
+DCIT 201: A
+DCIT 203: B+
+MATH 223: C+
+
+-- Protection tests --
+Empty name: Name cannot be empty.
+Reading $scores: Cannot access private property StudentRecord::$scores
+Changing $studentId: Cannot modify readonly property StudentRecord::$studentId
+Bad ID: Student ID must be exactly 8 digits.
+
+Yes I used AI, but to get explanation of the concept 
+
+
+
+
+
+
+
+
+- Q2-INHERITANCE
+
+# how it runs
+
+It runs with  php q2-inheritance\Index.php
+
+# Why SmartPhone can use $this->name but not $this->sku
+
+$name is protected, so it can be used inside Product and every class that extends it, directly or indirectly. SmartPhone extends ElectronicItem, which extends Product.
+$sku is private, so only code written in Product can use it. A SmartPhone object still has a SKU, but its class reads it through the public method getSku().
+
+# Overriding getSku()
+
+Fatal error: Cannot override final method Product::getSku() in C:\Users\LENOVO THINKPAD T14\dcit201-assignment2-php-22455031\q2-inheritance\FoodItem.php on line 34
+Stack trace:
+#0 {main}
+
++ output
+Jasmine Rice 5kg (FD-001) - GHS 120.00, expires 2027-08-31
+Fresh Milk 1L (FD-002) - GHS 25.00, expires 2026-11-30
+Electric Kettle (EL-001) - GHS 180.00, 12-month warranty
+Galaxy A15 (EL-002) - GHS 2,200.00, 24-month warranty, 128GB storage
+
+-- Expiry check on 2026-12-29 --
+FD-001: not expired
+FD-002: expired
+
+-- Phone after 10% discount --
+Galaxy A15 (EL-002) - GHS 1,980.00, 24-month warranty, 128GB storage
+
+-- Is a SmartPhone a Product? --
+instanceof Product: yes
+Parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product
+
+
+Yes I used AI, but to better my understanding of inheritance in php
+
+
+
+
+
 
 
 
