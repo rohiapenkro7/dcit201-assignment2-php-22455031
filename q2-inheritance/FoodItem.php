@@ -20,7 +20,7 @@ class FoodItem extends Product
         }
     }
 
-    // An item is still good on its expiry date. $today must also be Y-m-d.
+   
     public function isExpired(string $today): bool
     {
         return $today > $this->expiryDate;
