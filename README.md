@@ -49,7 +49,7 @@ Reading $scores: Cannot access private property StudentRecord::$scores
 Changing $studentId: Cannot modify readonly property StudentRecord::$studentId
 Bad ID: Student ID must be exactly 8 digits.
 
-Yes I used AI, but to get explanation of the concept 
+Yes I used AI for environment setup, and git workflow
 
 
 
@@ -129,7 +129,54 @@ Total of all fees: GHS 10.50
 -- Invalid mobile money number --
 Rejected: Phone number must be 10 digits starting with 0.
 
-Yes, I used AI 
+I used AI to get the break down of errors
+
+
+
+
+- Q4-ABSTRACTION
+
+# how it runs 
+php q4-abstraction\Index.php
+
+# Why export() is final but formatHeader() and formatRow() are abstract
+
+Every report follows the same steps: header, rows, then footer. export() holds those steps and is final, so no subclass can change their order or leave one out.
+The formatting differs between CSV and Markdown, so ReportExporter cannot write formatHeader() or formatRow() itself. Making them abstract forces each subclass to provide its own. 
+
+# interface, abstract class and trait
+Interface (Exportable) is a contract. It says what an exporter can do, with no code. saveReport() depends only on this, so it works with any exporter.
+Abstract class (ReportExporter) is a shared base for related classes. It holds the common data and steps, leaves the formatting to subclasses, and cannot be instantiated.
+Trait (Timestampable) is reusable code. It adds stamp() to any class that uses it, without that class having to inherit from a particular parent.
+
++ output
+Index Number,Name,Score
+22678910,Afia Oppong,84
+22678911,Kwame Asante,72
+22678912,Esi Boateng,67
+
+Records: 3. Generated on 2026-12-29
+
+Saved to: C:\Users\LENOVO THINKPAD T14\dcit201-assignment2-php-22455031\q4-abstraction/output/lab_scores.csv
+
+DCIT 201 Lab Scores
+
+| Index Number | Name | Score |
+| --- | --- | --- |
+| 22678910 | Afia Oppong | 84 |
+| 22678911 | Kwame Asante | 72 |
+| 22678912 | Esi Boateng | 67 |
+
+Records: 3. Generated on 2026-12-29
+
+Saved to: C:\Users\LENOVO THINKPAD T14\dcit201-assignment2-php-22455031\q4-abstraction/output/lab_scores.md
+
+Error: Cannot instantiate abstract class ReportExporter
+
+
+I used AI to explain the concept of the question, helping me know how the solution of a requirement can be brought up
+
+
 
 
 
