@@ -101,6 +101,42 @@ Yes I used AI, but to better my understanding of inheritance in php
 
 
 
+- Q3-POLYMORPHISM 
+
+# how it runs 
+php q3-polymorphism\Index.php
+
+
+# How checkout() gives different results
+Checkout() accepts any object that implements PaymentMethod. The interface guarantees that the object has getName() and getFee(), so checkout() can call them without knowing the class.
+
+Each class writes its own version of these two methods. When checkout() calls $method->getFee($amount), it runs the version belonging to the object that was passed in. 
+
+# add to gift voucher?
+A GiftVoucher class that implements PaymentMethod with its own getName() and getFee(), and a GiftVoucher object wherever it is to be used.
+
+# what not to change
+checkout(), the PaymentMethod interface and the four existing payment classes.
+
++ output 
+Amount: GHS 200.00 | Method: MTN Mobile Money (0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+-- Invalid mobile money number --
+Rejected: Phone number must be 10 digits starting with 0.
+
+Yes, I used AI 
+
+
+
+
+
+
+
 
 
 
